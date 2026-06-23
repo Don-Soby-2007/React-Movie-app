@@ -1,9 +1,16 @@
-import { Heart } from "lucide-react";
 import "../css/MovieCard.css";
+import { Heart } from "lucide-react";
+import { useMovieContext } from "../contexts/MovieContext";
 
 function MovieCard({ movie }) {
-  function onFavoriteClick() {
-    alert(`clicked`);
+  const { isFavorite, addToFavorites, removeFromFavorites } = useMovieContext();
+
+  const favorite = isFavorite(movie.id);
+
+  function onFavoriteClick(e) {
+    e.preventDefault();
+    if (favorite) removeFromFavorites(movie.id);
+    else addToFavorites(movie);
   }
 
   return (
@@ -16,10 +23,10 @@ function MovieCard({ movie }) {
         <div className="movie-overlay">
           <button
             type="button"
-            className="favorite-btn"
+            className={`favorite-btn ${favorite ? "active" : ""}`}
             onClick={onFavoriteClick}
           >
-            <Heart />
+            {favorite ? <Heart fill="red" /> : <Heart />}
           </button>
         </div>
       </div>
