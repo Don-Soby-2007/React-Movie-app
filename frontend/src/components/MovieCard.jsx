@@ -2,7 +2,7 @@ import { Heart } from "lucide-react";
 
 function MovieCard({ movie }) {
   function onFavoriteClick() {
-    alert(`clicked ${movie.title}`);
+    alert(`clicked`);
   }
 
   return (

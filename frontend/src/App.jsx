@@ -1,16 +1,10 @@
 import "./App.css";
-import MovieCard from "./components/MovieCard";
+import Home from "./pages/Home";
 
 function App() {
-  const movie_num = 1;
-
   return (
     <>
-      {movie_num === 1 ? (
-        <MovieCard movie={{ title: "Don's Filim", release_date: 2024 }} />
-      ) : (
-        <MovieCard movie={{ title: "Adhil's Filim", release_date: 2024 }} />
-      )}
+      <Home />
     </>
   );
 }
