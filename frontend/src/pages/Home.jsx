@@ -1,20 +1,36 @@
 import MovieCard from "../components/MovieCard";
 import "../css/Home.css";
 import { Search } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { searchMovies, getPopularMovies } from "../services/api";
 
 function Home() {
   const [query, setQuery] = useState("");
-  const movies = [
-    { id: 1, title: "Jhon Wick", release_date: 2008 },
-    { id: 2, title: "How to train your dragon", release_date: 2019 },
-    { id: 3, title: "Avatar", release_date: 2024 },
-    { id: 4, title: "Insuption", release_date: 2016 },
-  ];
+  const [movies, setMovies] = useState([]);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadPopularMovies = async () => {
+      try {
+        const popularMovies = await getPopularMovies();
+        setMovies(popularMovies);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load movies...");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadPopularMovies();
+  }, []);
+
   const handleSearch = (e) => {
     e.preventDefault();
     alert(query);
   };
+
   return (
     <div className="home">
       <form onSubmit={handleSearch} className="searh-form">
@@ -31,11 +47,18 @@ function Home() {
           <Search />
         </button>
       </form>
-      <div className="movies-grid">
-        {movies.map((movie) => (
-          <MovieCard movie={movie} key={movie.id} />
-        ))}
-      </div>
+
+      {error && <div className="error-message">{error}</div>}
+
+      {loading ? (
+        <div className="loading">Loading....</div>
+      ) : (
+        <div className="movies-grid">
+          {movies.map((movie) => (
+            <MovieCard movie={movie} key={movie.id} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
