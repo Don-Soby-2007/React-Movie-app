@@ -1,10 +1,10 @@
-function Favorite() {
+function Favorites() {
   return (
     <div className="favorites-empty">
       <h2>No favorite Moveies Yet</h2>
-      <p>Start adding the movies</p>
+      <p>Start add the movies</p>
     </div>
   );
 }
 
-export default Favorite;
+export default Favorites;
