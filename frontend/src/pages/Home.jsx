@@ -1,4 +1,5 @@
 import MovieCard from "../components/MovieCard";
+import "../css/Home.css";
 import { Search } from "lucide-react";
 import { useState } from "react";
 

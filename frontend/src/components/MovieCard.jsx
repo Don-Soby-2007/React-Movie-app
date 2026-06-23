@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import "../css/MovieCard.css";
 
 function MovieCard({ movie }) {
   function onFavoriteClick() {
